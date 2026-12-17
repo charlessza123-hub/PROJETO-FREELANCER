@@ -1,0 +1,9 @@
+FreshGo | One grocery order across three working portals
+
+Follow order #FG1048 through the screenshots. Jamie checks out with five items. The manager assigns Mia, who starts delivery from her phone. Jamie sees “On the way.” When Mia confirms the cash collection and delivery, her earnings rise from $16.50 to $22.00.
+
+The demo includes searchable groceries, favorites, inventory editing, stock checks, delivery fees, order tracking and a driver earnings history. The screenshots come from a running Node.js and SQLite application with a role switcher for evaluation.
+
+Cash on delivery works through the complete demo flow. Card and wallet payments are simulated by default. Optional Stripe test checkout requires configuration and merchant testing. Production authentication and live payments are outside this demo.
+
+Built with AI assistance, including the hero artwork, and tested in Chromium at mobile and desktop widths.
