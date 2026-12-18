@@ -1,10 +1,12 @@
 # Vértice • Fase 2
 
-**Cabeça modelada, aguardando aprovação artística.** A cena abre na câmera de retrato. O corpo da v02 permanece em blockout. As duas vistas de estudo foram renderizadas no Blender com a mesma malha, os mesmos fios e a mesma iluminação.
+**Cabeça modelada, aguardando aprovação artística.** A cena abre na câmera de retrato. O corpo da v02 permanece em blockout. As duas vistas abaixo foram renderizadas no Blender com a mesma malha, os mesmos fios e a mesma iluminação.
 
-A cena personagem_v03.blend, a prancha Vertice_v03.jpg e o visualizador Comparar.html compõem o pacote visual separado. Esta revisão inclui os scripts e o relatório.
+![Retrato de frente e em três quartos](Vertice_v03.jpg)
 
-Baixe o HTML com o botão **Download raw file** e abra no navegador. Ele mostra as duas vistas de início. Em **Carregar retrato aprovado**, escolha a Imagem 1 da conversa, com 1199 × 1312 px. Ela substitui a vista em três quartos à esquerda. **Linhas de comparação** destaca a altura dos olhos, da base nasal, dos lábios e do queixo. A leitura é local e não envia a referência à rede. O pacote visual contém os renders e o material derivado da pele. O retrato original fica fora do Git.
+[Arquivo editável](personagem_v03.blend) · [Comparador local](Comparar.html)
+
+Baixe o HTML com o botão **Download raw file** e abra no navegador. Ele mostra as duas vistas de início. Em **Carregar retrato aprovado**, escolha a Imagem 1 da conversa, com 1199 × 1312 px. Ela substitui a vista em três quartos à esquerda. **Linhas de comparação** destaca a altura dos olhos, da base nasal, dos lábios e do queixo. A leitura é local e não envia a referência à rede. O repositório contém os renders e o material derivado da pele. O retrato original fica fora do Git.
 
 ## Conferência
 
