@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pista • Escala semanal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#123c34;font:15px/1.45 system-ui,sans-serif;--ink:#103e35;--lime:#d9fa79;--bad:#992f18;--line:#d9dfd6}
+header{background:var(--ink);color:white}main,nav{width:min(1150px,93%);margin:auto}nav,.row,.right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.row{justify-content:space-between}nav{padding:17px 0}strong.logo{font:bold italic 30px Georgia;letter-spacing:-1px}svg{vertical-align:middle}nav span{border-left:1px solid #658478;padding-left:16px;color:#d5e6da;font-size:13px}
+button,select{cursor:pointer;color:inherit;font:inherit;border:none;background:transparent}button{border-radius:8px;padding:9px 14px;font-weight:600;font-size:13px}button:hover{filter:brightness(.92);text-decoration:underline}button:focus-visible,select:focus-visible{outline:3px solid #0871be}nav button{border:1px solid #739084}.primary{color:var(--ink);background:var(--lime);border-color:transparent}
+h1,h2,p{margin:0}h1{font:normal clamp(38px,5vw,58px)/1.1 Georgia;letter-spacing:-2px;margin:6px 0}small,.muted{font-size:13px;color:#506c62}h2{font-size:21px;letter-spacing:-.6px}.kicker,th,.mono{font:bold 12px/1.5 monospace;letter-spacing:1px;text-transform:uppercase}.hero{padding:35px 0 22px}.options{background:#e7eae1;padding:4px;border-radius:10px;margin-top:5px}.active{background:var(--ink);color:white}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.metric{padding:17px 23px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric b{display:block;letter-spacing:-1.5px;font-size:33px;font-weight:550}.metric span{font-size:13px}.bad,.warn{color:var(--bad)}.warn{background:#ffe5d5}.good{background:#e3f2d4}.notice{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;margin:12px 0 21px;border-radius:10px;gap:10px;flex-wrap:wrap}.notice label{font-size:14px;cursor:pointer;font-weight:600}input{accent-color:var(--ink);vertical-align:middle;width:17px;height:17px}
+section{background:#fff;border-radius:14px;border:1px solid var(--line);padding:21px 24px;margin-bottom:18px}.days{display:flex;gap:3px;flex-wrap:wrap}.days button{padding:7px 11px}.days .issue:after{content:' •';color:#e97645}.chart{display:grid;grid-template-columns:repeat(17,1fr);gap:5px;margin:15px 0 10px}.bar{padding:0;font:13px monospace;display:flex;flex-direction:column;justify-content:end;gap:5px;position:relative}.bar div{background:#c9e6d8;border-radius:5px 5px 1px 1px;padding-top:5px;width:100%;color:#0b5141;font-weight:bold}.bar span{width:100%;padding-bottom:5px}.bar.selected span{box-shadow:inset 0 -3px currentColor}.bar.gap div{background:repeating-linear-gradient(135deg,#ffdfcd 0 6px,#ffd1b8 6px 12px);color:var(--bad)}.bar.plus div{background:#c9e2fb}.readout{background:#f3f5ef;padding:12px;border-radius:8px;font-size:14px}.scroll{overflow:auto}.scroll table{min-width:700px}table{width:100%;border-collapse:collapse;margin-top:12px;text-align:left;font-size:14px}th,td{padding:6px;border-bottom:1px solid #edf0ea}th{color:#64776e}th:not(:first-child),td:not(:first-child){text-align:center}td select{display:block;text-align:center;width:100%;padding:5px 2px;border-radius:6px;background:#e3f3e9;font-size:14px;font-weight:600}td select.pm{background:#e4edf9;color:#264d78}td select.off{background:#f4f3ef;color:#687269}.shifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:12px;margin:18px 0 4px}.shifts b{display:block;font-size:14px}.shifts small{font-size:12px}.reset{border:1px solid var(--line)}footer{padding:4px 0 40px;font-size:13px;color:#4a655b}#alerts{margin:12px 0 0;font-size:14px}summary{cursor:pointer;font-weight:bold}details{margin:14px 0}#gaps{font-size:14px;margin-top:10px}
+@media(max-width:720px){.metrics{grid-template-columns:1fr 1fr}.metric{padding:12px}.metric b{font-size:27px}.metric span{font-size:12px}.hero{padding:20px 0}section{padding:15px 12px}.chart{gap:2px}.bar{font-size:10px}.days{width:100%;justify-content:space-between}.days button{padding:7px 4px;font-size:12px}nav span{display:none}nav button{padding:7px 9px}.right{gap:6px}td:first-child{position:sticky;left:0;background:white}.notice{padding:12px}h2{font-size:19px}}
+@media print{body{background:white}nav button,.reset,.options,details,.days button:not(.active){display:none}section,.metric,.hero{padding:6px;margin:4px 0}*{print-color-adjust:exact}section{break-inside:avoid}td,th{padding:2px}.scroll{overflow:visible}.scroll table{min-width:0}h1{font-size:26px}nav{padding:5px}footer{padding:2px}.notice{margin:6px 0}.shifts{grid-template-columns:repeat(4,1fr)}}
+</style>
+<header><nav><div class="right"><strong class="logo"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path fill="#d9fa79" d="M0 26 14 3h6L8 26zm15 0 9-23h4l-5 23z"/></svg> Pista</strong><span>Planejamento de equipe</span></div><div class="right"><button onclick="print()">Imprimir</button><button class="primary" onclick="csv()">↓ Baixar CSV</button></div></nav></header>
+<main>
+<div class="row hero"><div><div class="kicker">Posto de combustível &nbsp; / &nbsp; Simulação</div><h1>Escala semanal</h1><p class="muted">8 pessoas · Todos os dias, das 05h às 22h</p></div>
+<div><b>Na pista das 21h às 22h</b><div class="options"><button id="two" onclick="choose(2)">2 pessoas</button><button id="three" onclick="choose(3)">3 pessoas</button></div></div></div>
+<div class="metrics" id="stats" aria-live="polite"></div>
+<div class="notice" id="status"><div id="msg"></div><label><input type="checkbox" id="extra" onchange="draw()"> Simular apoio extra · dom. 18–22h</label></div>
+<section><div class="row"><div><h2>Cobertura por hora</h2><small>2 pessoas até 07h · 3 até 21h · <span id="end"></span> até 22h</small></div><div class="days" id="days"></div></div>
+<div class="chart" id="chart"></div><p class="readout" id="tip" aria-live="polite"></p><div id="gaps"></div></section>
+<section><div class="row"><div><h2>Turnos da equipe</h2><small>Escolha uma letra para trocar o turno. As pausas já estão descontadas.</small></div><button class="reset" onclick="resetPlan()">Restaurar cenário</button></div>
+<div class="scroll"><table><thead id="labels"></thead><tbody id="grid"></tbody></table></div>
+<div id="alerts"></div><div id="legend" class="shifts"></div></section>
+<footer><b>Simulação operacional para discussão com o responsável pelo posto.</b> Confirme a demanda no fechamento, a jornada contratual, a convenção coletiva e as regras de domingos e feriados antes de usar. O painel não certifica conformidade trabalhista.
+<details><summary>Como ler os cálculos e os alertas</summary>O modelo repete a semana, inclusive na virada de domingo para segunda. Verifica até 44 horas por pessoa, uma folga por semana, 11 horas de descanso entre jornadas consecutivas e 35 horas de descanso quando há um dia livre. Os turnos têm até 8 horas líquidas. O apoio é uma pessoa adicional hipotética, fora das oito, sem análise de jornada própria. Cada hora com uma pessoa a menos conta como uma hora-pessoa descoberta. Sobras em outros horários não compensam faltas. O painel usa blocos de uma hora e não prevê faltas, férias ou troca de uniforme. As alterações são independentes em cada cenário e duram até recarregar a página.</details></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),D=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],letters='ABCDEFG',hours=Array.from({length:17},(_,i)=>i+5),fmt=h=>String(h).padStart(2,'0')+'h'
+const templates={3:['-AAABAB','A-CBABA','BB-CCCC','CCB-DGD','DDGD-DE','EEDEG-F','GFFFFF-','FGEGEE-'],2:['-AAAAAA','A-BBBBC','BB-CDCB','CCC-CGD','DDDD-DE','EEGEG-F','GFFFFF-','FGEGEE-']}
+const shifts={3:[[5,10,12,14],[5,9,10,14],[7,12,14,16],[9,12,14,19],[12,14,16,22],[14,18,19,22],[18,20,20,22]],2:[[5,9,10,13],[5,10,12,14],[7,12,14,17],[9,11,13,18],[11,13,15,21],[13,15,17,22],[18,20,20,22]]}
+let plans={},last=3,day=6,hour=18,rows,slots,totals,issues
+const shift=c=>shifts[last][letters.indexOf(c)],nameOf=i=>'Pessoa '+(i+1)
+function choose(n){last=n;plans[n]??={list:templates[n].map(r=>[...r]),extra:false};rows=plans[n].list;$('extra').checked=plans[n].extra;draw()}
+function resetPlan(){if(confirm('Descartar as alterações deste cenário?')){delete plans[last];choose(last)}}
+function analyze(){
+ let extra=plans[last].extra=$('extra').checked
+ issues=[]
+ totals=rows.map((r,i)=>{
+ let sum=0,alerts=[]
+ if(!r.includes('-'))alerts.push('sem folga')
+ r.forEach((c,d)=>{if(c==='-')return
+ let [a,b,e,f]=shift(c);sum+=b-a+f-e
+ let k=1;while(r[(d+k)%7]==='-')k++
+ let rest=k*24+shift(r[(d+k)%7])[0]-f
+ if(rest<(k===1?11:35))alerts.push(D[d]+' → '+D[(d+k)%7]+' com '+rest+'h de descanso')
+ })
+ if(sum>44)alerts.push(sum+'h na semana')
+ if(alerts.length)issues.push(nameOf(i)+' • '+alerts.join(', '))
+ return sum})
+ slots=D.map((day,d)=>hours.map(h=>{
+ let staff=[],pause=[],need=h<7?2:h===21?last:3
+ rows.forEach((r,i)=>{if(r[d]==='-')return
+ let [a,b,c,e]=shift(r[d]);if(h>=a&&h<e)(h>=b&&h<c?pause:staff).push(i+1)})
+ if(extra&&d===6&&h>=18)staff.push('apoio')
+ let n=staff.length;return {h,staff,pause,n,need,diff:n-need}}))}
+function draw(){
+ analyze()
+ let all=slots.flat(),sum=k=>all.reduce((a,s)=>a+k(s),0),miss=sum(s=>Math.max(0,-s.diff)),extra=sum(s=>Math.max(0,s.diff)),need=sum(s=>s.need)
+ $('two').className=last===2?'active':'';$('three').className=last===3?'active':'';$('end').textContent=last
+ $('stats').innerHTML=[['Demanda semanal',need+' h','horas-pessoa'],['Equipe fixa',totals.reduce((a,b)=>a+b,0)+' h',$('extra').checked?'+ 4 h de apoio externo':'sem apoio externo'],['Cobertura',((1-miss/need)*100).toFixed(1).replace('.',',')+'%','da demanda atendida'],['Sem cobertura',miss+' h',extra+' h acima da demanda']].map(([a,b,c],i)=>'<div class="metric '+(i===3&&miss?'warn':'')+'"><span>'+a+'</span><b>'+b+'</b><small>'+c+'</small></div>').join('')
+ let gaps=[]
+ slots.forEach((s,d)=>{let start=0;while(start<s.length){let end=start+1;while(end<s.length&&s[end].diff===s[start].diff)end++
+ if(s[start].diff<0)gaps.push(D[d]+' '+fmt(start+5)+'–'+fmt(end+5)+' · déficit de '+(-s[start].diff)+' por hora')
+ start=end}})
+ $('status').className='notice '+(miss||issues.length?'warn':'good')
+ $('msg').innerHTML='<b>'+(miss?'Cobertura incompleta':$('extra').checked?'Cobertura completa com apoio externo':'Cobertura completa')+'</b> · '+(issues.length?issues.length+' pessoa(s) com alerta de jornada':'Sem alertas de jornada nos critérios simulados')
+ $('gaps').textContent=gaps.length?'Lacunas ‒ '+gaps.join(' / '):''
+ $('days').innerHTML=D.map((d,i)=>'<button onclick="day='+i+';draw()" class="'+(i===day?'active ':'')+(slots[i].some(s=>s.diff<0)?'issue':'')+'">'+d+'</button>').join('')
+ $('chart').innerHTML=slots[day].map(s=>'<button aria-label="'+fmt(s.h)+', '+s.n+' de '+s.need+'" onclick="hour='+s.h+';showHour()" class="bar '+(s.diff<0?'gap':s.diff>0?'plus':'')+'"><div style="height:'+(22+18*s.n)+'px">'+s.n+'</div><span>'+fmt(s.h).slice(0,2)+'</span></button>').join('')
+ showHour()
+ $('labels').innerHTML='<tr>'+['Equipe',...D,'Total'].map(x=>'<th>'+x+'</th>').join('')+'</tr>'
+ $('grid').innerHTML=rows.map((r,i)=>'<tr><td>'+nameOf(i)+'</td>'+r.map((c,d)=>'<td><select aria-label="'+nameOf(i)+' '+D[d]+'" class="'+(c==='-'?'off':c>='E'?'pm':'')+'" onchange="rows['+i+']['+d+']=this.value;day='+d+';draw()">'+[...letters+'-'].map(x=>'<option value="'+x+'" '+(c===x?'selected':'')+'>'+(x==='-'?'Folga':x)+'</option>').join('')+'</select></td>').join('')+'<td><b>'+totals[i]+'h</b></td></tr>').join('')
+ $('alerts').className=issues.length?'bad':'muted';$('alerts').innerHTML=issues.join('<br>')
+ $('legend').innerHTML=shifts[last].map(([a,b,c,d],i)=>'<div><b>'+letters[i]+' · '+fmt(a)+'–'+fmt(d)+'</b><small>'+(b===c?'Sem pausa':'Pausa '+fmt(b)+'–'+fmt(c))+'</small></div>').join('')
+}
+function showHour(){
+ let s=slots[day][hour-5]
+ document.querySelectorAll('.bar').forEach((b,i)=>b.classList.toggle('selected',i===hour-5))
+ $('tip').innerHTML='<b>'+D[day]+' · '+fmt(hour)+'–'+fmt(hour+1)+' &nbsp; '+s.n+' de '+s.need+'</b> &nbsp; Na pista ‒ '+(s.staff.join(', ')||'ninguém')+' &nbsp; | &nbsp; Em pausa ‒ '+(s.pause.join(', ')||'ninguém')
+}
+function csv(){
+ const lines=[['Simulação','Fechamento',last+' pessoas','Apoio extra',plans[last].extra?'sim':'não'],['Equipe',...D,'Horas'],...rows.map((r,i)=>[nameOf(i),...r.map(c=>c==='-'?'Folga':c),totals[i]]),['Turno','Início','Pausa','Retorno','Fim'],...shifts[last].map(([a,b,c,d],i)=>[letters[i],fmt(a),b===c?'':fmt(b),b===c?'':fmt(c),fmt(d)]),['Alertas de jornada'],...(issues.length?issues:['Nenhum nos critérios simulados']).map(v=>[v]),['Dia','Hora','Necessário','Na pista','Saldo','Pessoas','Pausa'],...slots.flatMap((ss,i)=>ss.map(s=>[D[i],fmt(s.h),s.need,s.n,s.diff,s.staff.join(', '),s.pause.join(', ')]))]
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download='Pista-'+last+'-pessoas-fechamento.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+choose(3)
+</script></html>
